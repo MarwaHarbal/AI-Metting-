@@ -1,0 +1,33 @@
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+exclude = ["frontend", "ml/checkpoints", ".venv"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+ignore = ["E501"]
+
+[tool.black]
+line-length = 100
+target-version = ["py312"]
+include = '\.pyi?$'
+extend-exclude = '''
+/(
+  \.venv
+  | frontend
+  | ml/checkpoints
+)/
+'''
+
+[tool.pytest.ini_options]
+testpaths = ["backend/tests", "ml/tests"]
+python_files = ["test_*.py"]
+addopts = "--strict-markers --cov=backend --cov=ml --cov-report=term-missing --cov-report=xml:coverage.xml"
+
+[tool.coverage.run]
+branch = true
+omit = ["*/tests/*", "*/__init__.py"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = false

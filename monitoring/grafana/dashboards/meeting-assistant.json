@@ -1,0 +1,16 @@
+{
+  "id": null,
+  "uid": "meeting-assistant-api",
+  "title": "AI Meeting Assistant — API",
+  "tags": ["fastapi", "prometheus", "meetings"],
+  "timezone": "browser",
+  "schemaVersion": 41,
+  "version": 1,
+  "refresh": "15s",
+  "panels": [
+    {"id": 1, "type": "stat", "title": "API target up", "gridPos": {"h": 4, "w": 6, "x": 0, "y": 0}, "targets": [{"expr": "up{job=~\"meeting-assistant-api-.*\"}", "refId": "A"}]},
+    {"id": 2, "type": "timeseries", "title": "HTTP requests per second", "gridPos": {"h": 8, "w": 12, "x": 6, "y": 0}, "targets": [{"expr": "sum by (handler, method) (rate(http_requests_total{job=~\"meeting-assistant-api-.*\"}[5m]))", "refId": "A"}]},
+    {"id": 3, "type": "timeseries", "title": "Request duration P95", "gridPos": {"h": 8, "w": 12, "x": 0, "y": 4}, "targets": [{"expr": "histogram_quantile(0.95, sum by (le, handler) (rate(http_request_duration_highr_seconds_bucket{job=~\"meeting-assistant-api-.*\"}[5m])))", "refId": "A"}]},
+    {"id": 4, "type": "timeseries", "title": "HTTP 5xx error ratio", "gridPos": {"h": 8, "w": 12, "x": 12, "y": 4}, "targets": [{"expr": "100 * sum(rate(http_requests_total{job=~\"meeting-assistant-api-.*\", status=~\"5..\"}[5m])) / clamp_min(sum(rate(http_requests_total{job=~\"meeting-assistant-api-.*\"}[5m])), 1e-9)", "refId": "A"}]}
+  ]
+}

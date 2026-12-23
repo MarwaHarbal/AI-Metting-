@@ -1,0 +1,34 @@
+{
+  "Health and database availability" : {
+    "transaction" : "Health and database availability",
+    "sampleCount" : 200,
+    "errorCount" : 0,
+    "errorPct" : 0.0,
+    "meanResTime" : 3.740000000000002,
+    "medianResTime" : 3.0,
+    "minResTime" : 2.0,
+    "maxResTime" : 44.0,
+    "pct1ResTime" : 4.900000000000006,
+    "pct2ResTime" : 6.0,
+    "pct3ResTime" : 16.99000000000001,
+    "throughput" : 42.68943436499467,
+    "receivedKBytesPerSec" : 9.88026947705443,
+    "sentKBytesPerSec" : 6.503468516542156
+  },
+  "Total" : {
+    "transaction" : "Total",
+    "sampleCount" : 200,
+    "errorCount" : 0,
+    "errorPct" : 0.0,
+    "meanResTime" : 3.740000000000002,
+    "medianResTime" : 3.0,
+    "minResTime" : 2.0,
+    "maxResTime" : 44.0,
+    "pct1ResTime" : 4.900000000000006,
+    "pct2ResTime" : 6.0,
+    "pct3ResTime" : 16.99000000000001,
+    "throughput" : 42.68943436499467,
+    "receivedKBytesPerSec" : 9.88026947705443,
+    "sentKBytesPerSec" : 6.503468516542156
+  }
+}
