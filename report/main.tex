@@ -4,6 +4,7 @@
 \usepackage[french]{babel}
 \usepackage{geometry}
 \usepackage{hyperref}
+\usepackage{graphicx}
 \geometry{margin=2.5cm}
 \title{Déploiement MLOps d’un assistant de réunion propulsé par l’IA}
 \author{Marwa Harbal}
@@ -13,13 +14,23 @@
 \section{Objectif et démarche}
 Ce travail adapte les consignes du TP au projet AI-Powered Meeting Assistant. Le PDF du TP a été lu intégralement. Le dépôt existant \href{https://github.com/MarwaHarbal/AI-Metting-}{MarwaHarbal/AI-Metting-} a été inspecté avant publication. Le projet contient une API FastAPI, un client React/TypeScript et des modèles locaux de classification.
 \section{Qualité logicielle et intégration continue}
-Les configurations Ruff, Black, Pytest et GitHub Actions sont versionnées. Localement, 11 tests Python réussissent avec 71\% de couverture; deux tests frontend réussissent et le build Vite est terminé. Ruff E/F/I et Black réussissent. Sur GitHub, le build frontend CI a réussi et le workflow d’entraînement continu a terminé avec succès. Le premier run CI Python a échoué à la collecte, car le runner n’a pas résolu les imports \texttt{backend} et \texttt{ml}; la commande a été corrigée en \texttt{python -m pytest}, mais le nouveau run reste à valider. SonarQube est sauté faute de serveur/variables.
+Les configurations Ruff, Black, Pytest et GitHub Actions sont versionnées. Localement, 11 tests Python réussissent avec 71\% de couverture; deux tests frontend réussissent et le build Vite est terminé. Ruff E/F/I et Black réussissent. Le run GitHub Actions du commit \texttt{07ca394} (run 51448126054) est vert: les jobs Python et frontend ont réussi. Le job Python exécute Ruff, Black puis Pytest. SonarQube est explicitement sauté car \texttt{SONAR\_HOST\_URL} n’est pas configuré; son succès n’est donc pas revendiqué. La capture réelle du run est conservée dans \texttt{docs/screenshots/github-ci-success.png}.
 \section{Entraînement et recherche de réunions}
 Un nouvel entraînement sur le corpus fictif intégré a été exécuté et enregistré dans MLflow local. Sur le split de test, le résumé obtient F1 0,9655; la macro-F1 actions/décisions est 0,9434, avec F1 actions 1,0 et décisions 0,8571. Ces résultats ne sont pas généralisables à des réunions réelles. Une recherche extractive avec sources a été ajoutée; elle filtre les réunions accessibles avant recherche. RAGAS est configuré avec deux exemples synthétiques, mais n’a pas été exécuté faute d’évaluateur externe configuré. L’interface MLflow n’a pas répondu au smoke test Windows.
 \section{Performance et observabilité}
 Le scénario JMeter applique 20 utilisateurs, rampe de 5 secondes et 10 boucles, soit 200 requêtes locales. Le taux d’erreur observé est 0\% et le P95 6 ms. Ce test porte uniquement sur le health check local. L’API expose \texttt{/metrics}; les fichiers Prometheus/Grafana sont préparés, mais Docker Desktop n’était pas démarré, donc ces services n’ont pas été testés.
 \section{Publication et déploiement}
-Le commit \texttt{525c4ac} a été poussé sur la branche \texttt{main}. Azure CD a été sauté car les variables de déploiement n’existent pas encore. Il n’y a pas d’URL publique. Le déploiement exige la configuration d’une identité OIDC GitHub vers Azure et une base persistante. Le coût PostgreSQL et le plan d’hébergement doivent être confirmés avant création. Aucune ressource Azure n’a été créée.
+Les commits \texttt{525c4ac}, \texttt{670d4ea} et \texttt{07ca394} sont poussés sur \texttt{main}. Azure CD a été sauté car les variables de déploiement n’existent pas encore. Le portail confirme l’abonnement Azure for Students, mais la page des crédits affiche « No credit to display ». Aucun crédit utilisable n’a pu être confirmé; la capture est dans \texttt{docs/screenshots/azure-credit-portal.png}. Il n’y a pas d’URL publique. Le déploiement exige la configuration d’une identité OIDC GitHub vers Azure et une base persistante. Aucune ressource Azure n’a été créée.
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.95\linewidth]{../docs/screenshots/github-ci-success.png}
+\caption{Run GitHub Actions 51448126054: Python et frontend réussis; SonarQube sauté.}
+\end{figure}
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.95\linewidth]{../docs/screenshots/azure-credit-portal.png}
+\caption{Portail Azure for Students: aucun crédit affiché.}
+\end{figure}
 \section{Conclusion}
-Les vérifications locales, le CT GitHub et le build frontend sont exécutés. La CI Python corrigée, SonarQube, RAGAS, les interfaces de monitoring, Azure et les captures restent à vérifier ou nécessitent une configuration externe. Le détail des preuves et la procédure de présentation figurent dans \texttt{docs/execution-evidence.md} et \texttt{FINAL\_SUMMARY.md}.
+Les contrôles Python et frontend sont maintenant verts dans GitHub Actions. SonarQube reste sauté; RAGAS ne peut pas être évalué sans accès au fournisseur d’évaluation; MLflow, SonarQube, Prometheus et Grafana ne sont pas encore opérationnels; aucun déploiement Azure n’est effectué. Le détail des preuves et captures figure dans \texttt{docs/execution-evidence.md}.
 \end{document}
