@@ -145,9 +145,9 @@ class CollaborationTests(unittest.TestCase):
     def test_authentication_private_meetings_and_existing_exports(self):
         anonymous = TestClient(self.app)
         self.addCleanup(anonymous.close)
-        home = self.admin.get("/")
-        self.assertEqual(home.status_code, 200)
-        self.assertIn('<div id="root">', home.text)
+        health = self.admin.get(API + "/health")
+        self.assertEqual(health.status_code, 200)
+        self.assertEqual(health.json()["status"], "ok")
         self.call(anonymous, "GET", "/meetings", 401)
         metrics = self.admin.get("/metrics")
         self.assertEqual(metrics.status_code, 200)
